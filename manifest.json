@@ -1,0 +1,24 @@
+{
+  "name": "Global Success 4 Companion",
+  "short_name": "GS4 Companion",
+  "description": "Ứng dụng hỗ trợ học tiếng Anh lớp 4 bám sát SGK Global Success",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#F1F2F6",
+  "theme_color": "#4A90E2",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

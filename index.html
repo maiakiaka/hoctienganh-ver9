@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Global Success Companion - App Học Tiếng Anh Tiểu Học</title>
+  
+  <!-- Fonts: Baloo 2 cho tiêu đề trẻ em, Nunito cho nội dung chuẩn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css?v=16">
+  
+  <!-- Cấu hình PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4A90E2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+  <!-- Khung giả lập Điện thoại trên PC (tự động tràn màn hình khi chạy trên điện thoại thật) -->
+  <div class="phone-container">
+    
+    <!-- Màn hình chào mừng (Splash Screen) -->
+    <div id="splash-screen" class="screen active">
+      <div class="splash-content" style="padding: 0 20px;">
+        <img src="icons/splash_hero.png" style="width: 220px; height: 220px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); margin-bottom: 24px; animation: bounce 3s infinite ease-in-out; object-fit: cover; border: 4px solid white;" alt="Logo">
+        <h1 style="font-size: 38px; text-transform: uppercase; text-shadow: 0 4px 15px rgba(0,0,0,0.3); margin-bottom: 12px; line-height: 1.1;">Học Tiếng Anh</h1>
+        <p style="font-family: var(--font-child); font-size: 18px; font-weight: bold; margin-bottom: 30px; color: #fff176; line-height: 1.5;">CHÀO MỪNG SU CÁ LÓC<br>VÀ SÓC CÁ THƠM</p>
+        <button id="start-learning-btn" class="start-btn" style="margin-bottom: 40px;">VÀO HỌC NÀO 🚀</button>
+        <p style="font-size: 13px; opacity: 0.9; margin-bottom: 10px;">TẠO BỞI CẬU HÙNG</p>
+      </div>
+    </div>
+
+    <!-- Màn hình chọn nhân vật (Character Select) -->
+    <div id="character-select-screen" class="screen" style="background-color: var(--bg-color); display: block; overflow-y: auto; text-align: center; padding-bottom: 40px;">
+      
+      <!-- Nút quay lại Màn hình chào mừng -->
+      <div style="display: flex; justify-content: flex-start; padding: 10px 20px 0; position: relative; z-index: 10;">
+        <img onclick="switchScreen('splash-screen')" src="icons/back_btn.png" alt="Back" style="width: 50px; height: 50px; cursor: pointer; border-radius: 50%; mix-blend-mode: multiply; transition: transform 0.1s; background: white;" onmousedown="this.style.transform='scale(0.9)'" onmouseup="this.style.transform='scale(1)'">
+      </div>
+
+      <!-- Box Hướng dẫn bằng AI Image -->
+      <div style="position: relative; width: 360px; margin: -50px auto -20px; z-index: 1;">
+        <img src="icons/instruction_box.png" style="width: 100%; object-fit: contain; mix-blend-mode: multiply;" alt="Instruction Box">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 85%; text-align: center;">
+          <h2 style="font-family: var(--font-child); font-size: 28px; color: #d35400; margin: 0; text-shadow: 0 2px 4px rgba(255,255,255,0.8); line-height: 1.2;">Mời các con<br>chọn nhân vật</h2>
+        </div>
+      </div>
+      
+      <div class="character-grid" style="margin: 0 auto; position: relative; z-index: 5;">
+        <div class="character-card" onclick="selectCharacter('suloc', 'Su Cá Lóc')">
+          <img src="icons/avatar_suloc.png" alt="Su Cá Lóc">
+          <span>Su Cá Lóc</span>
+        </div>
+        <div class="character-card" onclick="selectCharacter('socthom', 'Sóc Cá Thơm')">
+          <img src="icons/avatar_socthom.png" alt="Sóc Cá Thơm">
+          <span>Sóc Cá Thơm</span>
+        </div>
+        <div class="character-card" onclick="selectCharacter('suri', 'Em Suri')">
+          <img src="icons/avatar_suri.png" alt="Em Suri">
+          <span>Em Suri</span>
+        </div>
+        <div class="character-card" onclick="selectCharacter('gao', 'Em Gạo')">
+          <img src="icons/avatar_gao.png" alt="Em Gạo">
+          <span>Em Gạo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Màn hình chính (Home Screen) -->
+    <div id="home-screen" class="screen">
+      <!-- Header Màn hình chính -->
+      <header class="app-header" style="gap: 10px;">
+        <img onclick="switchScreen('character-select-screen')" src="icons/back_btn.png" alt="Back" style="width: 44px; height: 44px; cursor: pointer; border-radius: 50%; transition: transform 0.1s; flex-shrink: 0;" onmousedown="this.style.transform='scale(0.9)'" onmouseup="this.style.transform='scale(1)'">
+        
+        <div class="header-user" onclick="switchScreen('character-select-screen')" style="cursor: pointer; padding-left: 5px; flex-grow: 1;">
+          <img src="mascot.png" class="mascot-avatar" alt="Mascot">
+          <div class="user-info">
+            <span class="greeting" style="font-family: var(--font-child); font-weight:700; color:var(--text-main); font-size:16px;">Chào bé yêu!</span>
+            <span class="class-label" id="active-grade-label" style="font-size:12px; font-family:var(--font-main);"></span>
+          </div>
+        </div>
+        <div class="header-stats">
+          <div class="stat-badge" title="Chuỗi học">
+            <span class="icon">🔥</span>
+            <span>1</span>
+          </div>
+          <div class="stat-badge" style="color:var(--secondary-color);" title="Sao tích lũy được">
+            <span class="icon">⭐</span>
+            <span id="star-count">0</span>
+          </div>
+        </div>
+        <span onclick="toggleAdminUnlock()" style="position:absolute;top:8px;right:10px;font-size:18px;cursor:pointer;z-index:10;" title="Admin">⚙️</span>
+      </header>
+
+      <!-- Khung chứa nội dung chính -->
+      <div class="home-tab-content-container">
+        
+        <!-- Tab 1: Bản đồ hành trình (Mới) -->
+        <div id="home-path-panel" class="home-tab-pane active" style="overflow-y:auto; overflow-x:hidden;">
+          <div class="learning-path-container" id="learning-path-map">
+            <!-- Bản đồ được render từ JS -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Từ điển Tra cứu & Duyệt từ A-Z -->
+        <div id="home-dict-panel" class="home-tab-pane">
+          <!-- Ô tìm kiếm riêng trong tab từ điển -->
+          <div class="search-section">
+            <div class="search-bar-container">
+              <img src="icons/search_icon.png" class="search-icon-img" alt="Search">
+              <input type="text" id="dict-tab-search-input" placeholder="Gõ từ muốn tra..." autocomplete="off">
+              <button id="dict-tab-search-clear" class="clear-btn" style="display:none;">✖️</button>
+            </div>
+            <div id="dict-tab-search-suggestions" class="search-suggestions" style="display:none;"></div>
+          </div>
+
+          <div class="scroll-content dict-scroll-content">
+            <div class="section-title">
+              <h2>Kho Tàng Từ Vựng</h2>
+              <span class="sub-text" id="dict-total-words-label">Đang tải...</span>
+            </div>
+            <div class="vocab-grid" id="dict-all-words-container">
+              <!-- Render động -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Trạm Game (Mới) -->
+        <div id="home-game-panel" class="home-tab-pane" style="overflow-y:auto; overflow-x:hidden; background-color:#fffdf0; height: 100%;">
+          <div style="padding: 20px; text-align: center; padding-bottom: 80px;">
+            <h2 style="font-family: var(--font-child); font-size: 28px; color: #ff6f00; text-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-top: 10px;">Trạm Mini Game</h2>
+            <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Vừa chơi vừa học, tích điểm đổi quà!</p>
+            
+            <div style="background: white; border-radius: 20px; padding: 15px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 2px solid #ffcc80;">
+              <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+                <img src="mascot.png" class="mascot-avatar" id="game-panel-avatar" style="width: 60px; height: 60px; object-fit: cover; border-radius: 50%;" alt="Mascot">
+                <div style="text-align: left;">
+                  <div style="font-weight: bold; font-family: var(--font-child); font-size: 18px; color: #333;" id="game-panel-name">Bé Yêu</div>
+                  <div style="color: #ff9800; font-weight: bold; font-size: 20px;">⭐ Điểm: <span id="game-panel-score">0</span></div>
+                </div>
+              </div>
+            </div>
+
+            <h3 style="font-family: var(--font-child); font-size: 20px; color: #4CAF50; margin-bottom: 15px; text-align: left;">Chọn cấp độ:</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+              <!-- Level 1 -->
+              <div onclick="startMiniGame(1)" style="background: linear-gradient(135deg, #a8e063, #56ab2f); color: white; border-radius: 15px; padding: 20px; text-align: left; box-shadow: 0 6px 0 #3d8c1c; cursor: pointer; transition: transform 0.1s;" onmousedown="this.style.transform='translateY(4px)'; this.style.boxShadow='0 2px 0 #3d8c1c';" onmouseup="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 0 #3d8c1c';">
+                <h4 style="margin: 0; font-family: var(--font-child); font-size: 20px;">🌱 Cấp độ 1: Nhìn hình đoán từ</h4>
+                <p style="margin: 5px 0 0; font-size: 14px; opacity: 0.9;">Xem hình 🐱 và chọn từ tiếng Anh đúng (2 đáp án)</p>
+              </div>
+
+              <!-- Level 2 -->
+              <div onclick="startMiniGame(2)" style="background: linear-gradient(135deg, #ffb347, #ff7b00); color: white; border-radius: 15px; padding: 20px; text-align: left; box-shadow: 0 6px 0 #cc6200; cursor: pointer; transition: transform 0.1s;" onmousedown="this.style.transform='translateY(4px)'; this.style.boxShadow='0 2px 0 #cc6200';" onmouseup="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 0 #cc6200';">
+                <h4 style="margin: 0; font-family: var(--font-child); font-size: 20px;">🌟 Cấp độ 2: Nghe và chọn hình</h4>
+                <p style="margin: 5px 0 0; font-size: 14px; opacity: 0.9;">Nghe phát âm 🔊 và chọn hình đúng (3 đáp án)</p>
+              </div>
+
+              <!-- Level 3 -->
+              <div onclick="startMiniGame(3)" style="background: linear-gradient(135deg, #ff758c, #ff7eb3); color: white; border-radius: 15px; padding: 20px; text-align: left; box-shadow: 0 6px 0 #cc5d71; cursor: pointer; transition: transform 0.1s;" onmousedown="this.style.transform='translateY(4px)'; this.style.boxShadow='0 2px 0 #cc5d71';" onmouseup="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 0 #cc5d71';">
+                <h4 style="margin: 0; font-family: var(--font-child); font-size: 20px;">🔥 Cấp độ 3: Đọc từ chọn nghĩa</h4>
+                <p style="margin: 5px 0 0; font-size: 14px; opacity: 0.9;">Đọc từ tiếng Anh và chọn nghĩa đúng (4 đáp án)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+        <!-- Tab 4: Tiến trình (thay tab Tìm kiếm) -->
+        <div id="home-progress-panel" class="home-tab-pane" style="overflow-y:auto; overflow-x:hidden; background-color:#f5f0ff; height: 100%;">
+          <div style="padding: 20px; padding-bottom: 80px;" id="progress-content">
+            <h2 style="font-family: var(--font-child); font-size: 26px; color: #6a1b9a; text-align: center; margin-top: 10px;">📊 Tiến Trình Học Tập</h2>
+            <p style="color: #888; font-size: 14px; text-align:center; margin-bottom: 20px;">Theo dõi lộ trình học của bé</p>
+            <div id="progress-stats-container"><!-- Render từ JS --></div>
+          </div>
+        </div>
+
+      <!-- Thanh chọn Bottom Navigation (Mới) -->
+      <div class="bottom-nav">
+        <button class="bottom-nav-btn home-tab-btn active" data-home-tab="home-path-panel">
+          <img src="icons/map.png" class="nav-icon" alt="Hành trình">
+          <span>Hành trình</span>
+        </button>
+        <button class="bottom-nav-btn home-tab-btn" data-home-tab="home-dict-panel">
+          <img src="icons/dictionary.png" class="nav-icon" alt="Từ điển">
+          <span>Từ điển</span>
+        </button>
+        <button class="bottom-nav-btn home-tab-btn" data-home-tab="home-game-panel">
+          <img src="icons/gamepad.png" class="nav-icon" alt="Mini Game">
+          <span>Mini Game</span>
+        </button>
+      
+        <button class="bottom-nav-btn home-tab-btn" data-home-tab="home-progress-panel">
+          <span style="font-size:20px;display:block;margin-bottom:2px;">📊</span>
+          <span>Tiến trình</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Màn hình bài học cơ bản (Basics Screen) -->
+    <div id="basics-screen" class="screen">
+      <header class="sub-header">
+        <button class="back-btn" id="basics-back-btn">⬅️</button>
+        <div class="header-title-container">
+          <h2 id="basics-title-display">Bài học Cơ Bản</h2>
+          <span id="basics-topic-display">Đảo Tân Binh</span>
+        </div>
+        <div class="header-stats">
+          <div class="stat-badge">
+            <span>⭐</span>
+            <span class="game-star-count">0</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="scroll-content tab-content-container">
+        <div class="info-banner" id="basics-info-banner">
+          💡 Nhấp vào từ hoặc nút loa để nghe đọc chuẩn!
+        </div>
+        <div id="basics-lesson-container" style="padding: 0 16px 24px 16px;">
+          <!-- Render động nội dung bài học cơ bản -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Màn hình chi tiết bài học (Unit Screen) -->
+    <div id="unit-screen" class="screen">
+      <header class="sub-header">
+        <button class="back-btn" id="unit-back-btn">⬅️</button>
+        <div class="header-title-container">
+          <h2 id="unit-title-display">Unit 1: My Friends</h2>
+          <span id="unit-topic-display">Bạn bè & các quốc gia</span>
+        </div>
+        <div class="header-stats">
+          <div class="stat-badge">
+            <span>⭐</span>
+            <span class="game-star-count">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Thanh chọn Tabs điều hướng trong bài -->
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="tab-vocab">📖 Từ vựng</button>
+        <button class="tab-btn" data-tab="tab-dialogue">💬 Hội thoại</button>
+        <button class="tab-btn" data-tab="tab-games">🎮 Trò chơi</button>
+      </div>
+
+      <!-- Nội dung các Tabs -->
+      <div class="scroll-content tab-content-container">
+        
+        <!-- Tab 1: Từ vựng -->
+        <div id="tab-vocab" class="tab-pane active">
+          <div class="info-banner">
+            💡 Nhấp vào từ để nghe đọc chuẩn, xem phiên âm IPA, dịch nghĩa và tập nói!
+          </div>
+          <div class="vocab-grid" id="vocab-list-container">
+            <!-- Render động từ vựng -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Hội thoại sách giáo khoa -->
+        <div id="tab-dialogue" class="tab-pane">
+          <div class="info-banner">
+            💡 Bấm vào biểu tượng loa để nghe hội thoại, và nhấn vào <b>bất kỳ từ nào</b> để tra nhanh!
+          </div>
+          <div class="dialogue-container" id="dialogue-list-container">
+            <!-- Render động đoạn hội thoại -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Trò chơi -->
+        <div id="tab-games" class="tab-pane">
+          <div class="game-selector-grid">
+            <div class="game-card" id="btn-start-flashcard">
+              <div class="game-icon">🎴</div>
+              <h3>Thẻ Flashcard</h3>
+              <p>Lật thẻ thông minh, nghe phát âm và ghi nhớ mặt chữ.</p>
+              <button class="play-game-btn">Chơi ngay ➡️</button>
+            </div>
+            
+            <div class="game-card" id="btn-start-spelling">
+              <div class="game-icon">✍️</div>
+              <h3>Luyện viết (Spelling)</h3>
+              <p>Nghe phát âm chuẩn và sắp xếp các chữ cái thành từ đúng.</p>
+              <button class="play-game-btn">Chơi ngay ➡️</button>
+            </div>
+
+            <div class="game-card" id="btn-start-quiz">
+              <div class="game-icon">🎯</div>
+              <h3>Trắc nghiệm (Quiz)</h3>
+              <p>Thử tài trí nhớ với các câu hỏi nghĩa tiếng Việt và cách phát âm.</p>
+              <button class="play-game-btn">Chơi ngay ➡️</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Trình quản lý chơi Game (Game Play Modal) -->
+    <div id="game-overlay" class="overlay">
+      <div class="game-header">
+        <button class="close-game-btn" id="close-game-btn">❌ Thoát</button>
+        <div class="game-progress-bar-container">
+          <div class="game-progress-fill" id="game-progress-fill"></div>
+        </div>
+        <div class="game-score">
+          <span>⭐</span>
+          <span id="game-score-count">0</span>
+        </div>
+      </div>
+
+      <div class="game-body" id="game-body-content">
+        <!-- Chứa giao diện cụ thể của trò chơi đang chọn -->
+      </div>
+      
+      <!-- Chân trang kiểm tra kết quả -->
+      <div class="game-footer" id="game-footer-actions">
+        <!-- Nút kiểm tra/tiếp tục -->
+      </div>
+    </div>
+
+    <!-- Cửa sổ tra cứu từ vựng dạng Bottom Sheet kéo từ dưới lên -->
+    <div id="bottom-sheet" class="bottom-sheet">
+      <div class="sheet-backdrop" id="sheet-backdrop"></div>
+      <div class="sheet-content">
+        <div class="sheet-handle"></div>
+        <button class="close-sheet-btn" id="close-sheet-btn">✖️</button>
+        
+        <div class="word-detail-container">
+          <div class="word-header">
+            <div class="word-titles-group">
+              <div class="word-emoji" id="sheet-emoji">🇺🇸</div>
+              <div class="word-titles">
+                <h2 id="sheet-word">America</h2>
+                <div class="word-meta">
+                  <span class="word-type" id="sheet-type">Danh từ</span>
+                  <span class="word-ipa" id="sheet-ipa">/əˈmerɪkə/</span>
+                </div>
+              </div>
+            </div>
+            <!-- Cụm phát âm -->
+            <div class="audio-control-group">
+              <button class="audio-btn" id="sheet-speak-btn" title="Phát âm bình thường">
+                <span>🔊</span> Đọc
+              </button>
+              <button class="audio-btn slow" id="sheet-speak-slow-btn" title="Phát âm chậm">
+                <span>🐌</span> Đọc chậm
+              </button>
+            </div>
+          </div>
+
+          <div class="word-translation-section">
+            <label>Nghĩa tiếng Việt:</label>
+            <p class="translation-text" id="sheet-translation">Nước Mỹ, nước Hoa Kỳ</p>
+          </div>
+
+          <div class="word-usage-section">
+            <label>Cách dùng phổ biến:</label>
+            <p class="usage-text" id="sheet-usage">Dùng để chỉ quốc gia hoặc xuất xứ đến từ Mỹ.</p>
+          </div>
+
+          <div class="word-examples-section">
+            <label>Câu ví dụ học tập:</label>
+            <div class="examples-list" id="sheet-examples-list">
+              <!-- Render động ví dụ -->
+            </div>
+          </div>
+
+          <!-- Khu vực tập đọc, ghi âm giọng bé (Voice Recorder & Playback) -->
+          <div class="pronunciation-practice-section">
+            <label>Luyện phát âm cùng máy:</label>
+            <div class="practice-box">
+              <div class="recorder-controls">
+                <button class="record-btn" id="record-btn">
+                  <span class="record-icon">🎤</span>
+                  <span id="record-btn-text">Bấm để ghi âm</span>
+                </button>
+                <button class="play-record-btn" id="play-record-btn" disabled>
+                  <span>▶️</span> Nghe giọng con
+                </button>
+              </div>
+              <div class="recorder-status" id="recorder-status">
+                Bấm nút Mic màu đỏ, đọc to từ vựng để thu âm nhé!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nút nổi tìm kiếm toàn cục (Global Search FAB) -->
+    
+
+    <!-- Lớp phủ Tìm kiếm Toàn cục (Global Search Overlay) -->
+    <div id="global-search-overlay" class="overlay">
+      <div class="game-header">
+        <button class="close-game-btn" id="close-global-search-btn">❌ Đóng</button>
+        <h2 style="font-family: var(--font-child); font-size: 18px; color: var(--primary-color);">Tra từ nhanh</h2>
+        <div style="width: 40px;"></div>
+      </div>
+      <div class="search-section" style="box-shadow: none; border-bottom: 1px solid rgba(0,0,0,0.05); width: 100%;">
+        <div class="search-bar-container">
+          <img src="icons/search_icon.png" class="search-icon-img" alt="Search">
+          <input type="text" id="global-search-input" placeholder="Gõ từ bất kỳ để tra nhanh..." autocomplete="off">
+          <button id="global-search-clear" class="clear-btn" style="display:none;">✖️</button>
+        </div>
+        <div id="global-search-suggestions" class="search-suggestions" style="left:20px; right:20px; display:none;"></div>
+      </div>
+      <div class="scroll-content" style="background-color: var(--bg-color); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:12px;">
+        <img src="icons/dictionary_hero.png" style="width: 140px; height: 140px; mix-blend-mode: multiply; margin-bottom: 10px;" alt="Dictionary Hero">
+        <h3 style="font-family: var(--font-child); color: var(--text-main);">Tra từ điển mọi lúc mọi nơi!</h3>
+        <p style="font-size: 13px; color: var(--text-muted); max-width: 80%; line-height: 1.4;">
+          Bé có thể gõ bất kỳ từ tiếng Anh nào để nghe phát âm chuẩn, xem nghĩa tiếng Việt và luyện nói ngay lập tức.
+        </p>
+      </div>
+    </div>
+
+
+    <!-- Game Overlay -->
+    <div id="mini-game-overlay" class="screen" style="display: none; background: #fffdf0; z-index: 1000; flex-direction: column; position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+      <header class="sub-header" style="background: white; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        <button onclick="closeMiniGame()" style="background: none; border: none; font-size: 24px; cursor: pointer;">⬅️</button>
+        <h2 id="mini-game-title" style="margin: 0; font-family: var(--font-child); color: #ff6f00; font-size: 20px;">Trò chơi</h2>
+        <div style="background: #fff8e1; border-radius: 20px; padding: 5px 12px; font-weight: bold; color: #f57f17;">⭐ <span id="mini-game-current-score">0</span></div>
+      </header>
+      <div id="mini-game-content" style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;"></div>
+    </div>
+
+  </div>
+
+  <!-- Nạp tệp dữ liệu trước, tệp logic sau -->
+  <script src="data.js?v=15"></script>
+  <script src="vocab_pools.js?v=15"></script>
+  <script src="progress.js?v=15"></script>
+  <script src="app.js?v=15"></script>
+  <script src="mini_game_new.js?v=15"></script>
+</body>
+</html>
